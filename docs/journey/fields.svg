@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 246">
+<path fill="#5e9993" d="M0 90Q80 92 240 61T520 54T852 73Q1000 30 1140 56T1400 90V246H0Z"/>
+<path fill="#1f786b" d="M0 108C141 108 178 150 400 108S718 56 928 114S1196 108 1400 108V246H0Z"/>
+<path fill="#f4ae34" d="M0 158Q40 165 452 116T906 153Q570 115 401 168T0 200Z"/>
+<path fill="#ffda42" d="M0 158Q93 158 248 134T763 194L1400 158V246H0Z"/>
+<path fill="#99b237" d="M0 196Q230 176 600 224Q1115 89 1400 157V205H0"/>
+<path fill="#f7c838" d="M0 181Q9 181 650 209Q1052 107 1400 181V246H0Z"/>
+<path fill="#2d7254" d="M0 216Q147 180 353 224Q804 262 1151 191Q1211 167 1400 216V246H0Z"/>
+<g id="cypress" fill="#135455"><path d="M798 140Q783 137 797 47Q817 122 798 140M810 137Q805 129 810 85Q825 141 810 137"/></g>
+<use href="#cypress" transform="translate(-542 14) scale(.83)"/><use href="#cypress" transform="translate(928 7) scale(.52)"/>
+</svg>
