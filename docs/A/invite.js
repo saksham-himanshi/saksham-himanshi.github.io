@@ -1,7 +1,7 @@
 'use strict';
 const settings={whatsApp:''},weekdays=['Friday','Saturday'];
 const edition={"names":["Saksham","Himanshi"],"date":"5 & 6 February 2027"};
-const functions=[{"source":0,"i":0,"art":"tikka","name":"Godh Tika","day":5,"dress":"","line":"An evening of blessings, love and togetherness.","tab":"Godh Tika","slug":"godh-tika","time":"6:30 PM","start":1801832400000,"venue":"Treehouse Velis","lawn":"Queen’s Lawn"},{"source":1,"i":1,"art":"clink","name":"Cocktail & Sangeet","day":5,"dress":"Shine and bling","line":"A night of music, mischief and memories.","tab":"Cocktail","slug":"cocktail","time":"8:00 PM","start":1801837800000,"venue":"Treehouse Velis","lawn":"Queen’s Lawn"},{"source":2,"i":2,"art":"palm","name":"Haldi","day":6,"dress":"Colourful","line":"Where flowers bloom and blessings flow.","tab":"Haldi","slug":"haldi","time":"10:00 AM","start":1801888200000,"venue":"Treehouse Velis","lawn":"Queen’s Lawn"},{"source":3,"i":3,"art":"dhol","name":"Ghurchari","day":6,"dress":"","line":"Dhol, dance and the man of the moment.","tab":"Ghurchari","slug":"ghurchari","time":"7:00 PM","start":1801920600000,"venue":"Treehouse Velis","lawn":"King’s Lawn"},{"source":4,"i":4,"art":"varmala","name":"Reception of Baraat","day":6,"dress":"","line":"A warm welcome for the baraat.","tab":"Reception","slug":"reception","time":"9:30 PM","start":1801929600000,"venue":"Treehouse Velis","lawn":"King’s Lawn"},{"source":5,"i":5,"art":"saat-phere","name":"Pheras","day":6,"dress":"","line":"Two souls, one promise, seven lifetimes.","tab":"Pheras","slug":"pheras","time":"Taron ki chaaon mein","start":null,"venue":"Treehouse Velis","lawn":"King’s Lawn"}];
+const functions=[{"source":0,"i":0,"art":"tikka","name":"Godh Tika","day":5,"dress":"","line":"An evening of blessings, love and togetherness.","tab":"Godh Tika","slug":"godh-tika","time":"6:30 PM","start":1801832400000,"venue":"Treehouse Velis","lawn":"Queen’s Lawn"},{"source":1,"i":1,"art":"clink","name":"Cocktail & Sangeet","day":5,"dress":"Shine and bling","line":"A night of music, mischief and memories.","tab":"Cocktail","slug":"cocktail","time":"8:00 PM","start":1801837800000,"venue":"Treehouse Velis","lawn":"Queen’s Lawn"},{"source":2,"i":2,"art":"palm","name":"Haldi","day":6,"dress":"Colourful","line":"Where flowers bloom and blessings flow.","tab":"Haldi","slug":"haldi","time":"10:00 AM","start":1801888200000,"venue":"Treehouse Velis","lawn":"Queen’s Lawn"},{"source":3,"i":3,"art":"dhol","name":"Ghurchari","day":6,"dress":"","line":"Dhol, dance and the man of the moment.","tab":"Ghurchari","slug":"ghurchari","time":"5:30 PM onwards","start":1801915200000,"venue":"Treehouse Velis","lawn":"King’s Lawn"},{"source":4,"i":4,"art":"arrival","name":"Reception of Baraat","day":6,"dress":"","line":"A warm welcome for the baraat.","tab":"Reception","slug":"reception","time":"7:00 PM onwards","start":1801920600000,"venue":"Treehouse Velis","lawn":"King’s Lawn"},{"source":5,"i":5,"art":"saat-phere","name":"Pheras","day":6,"dress":"","line":"Two souls, one promise, seven lifetimes.","tab":"Pheras","slug":"pheras","time":"Taron ki chaaon mein","start":null,"venue":"Treehouse Velis","lawn":"King’s Lawn"}];
 const memories=[{"art":"friends","album":"hills","title":"Where It All Began!","text":"For years, they were just two familiar faces in the same school. Then came their senior years, a growing friendship and a bond that became truly special. Little did they know, this was where their love story would begin."},{"art":"distance","album":"graduation","title":"The Long Distance Years","text":"From 10 PM calls and surprise visits to flights, food dates and finding little ways to beat the long distance, they grew up through different cities and phases of life, making nearly a decade of togetherness their own kind of adventure."},{"art":"proposal","album":"proposal","title":"The Proposal❤️","text":"Almost nine years of growing together, making memories and building a life side by side led to one unforgettable moment. Saksham flew all the way to Bangalore, got down on one knee and asked the question that made their forever official."}];
 const albumEntries=[["hills","Our First Trip Together"],["dinner","Table for Two"],["tiramisu","Our Dates Always End with Tiramisu"],["puppy","Our Perfect Little Family Picture"],["roka","When we got Rokafied"],["graduation","Our Biggest Milestones, Celebrated Together"],["proposal","Our Very Own Bollywood Moment"],["pose","Our Constant Pose"],["scooty","#SaHiForever"]];
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
@@ -22,11 +22,11 @@ return out;
 };
 const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SaHiForever//Wedding 2027//EN','CALSCALE:GREGORIAN'];
 entries.forEach(e=>{
-lines.push('BEGIN:VEVENT','UID:sahi-feb2027-'+e.slug+'@sahiforever.invite','DTSTAMP:'+icalDate(Date.now()),
+lines.push('BEGIN:VEVENT','UID:sahi-feb2027-'+e.slug+'@sahiforever.invite','DTSTAMP:'+icalDate(Date.now()),'SEQUENCE:1',
 e.start?'DTSTART:'+icalDate(e.start):'DTSTART;VALUE=DATE:2027020'+e.day,
 'SUMMARY:'+escapeText(e.name+' · '+edition.names.join(' & ')),
 'LOCATION:'+escapeText([e.lawn,e.venue,e.venue?$('#address').textContent:''].filter(Boolean).join(', ')),
-'DESCRIPTION:'+escapeText(e.line+'\n'+(e.start?e.time+' IST':e.time)+(e.dress?'\nDress · '+e.dress:'')+'\n'+$('#map').href),
+'DESCRIPTION:'+escapeText(e.line+'\n'+(e.start?e.time.replace(/ (AM|PM)/,' $1 IST'):e.time)+(e.dress?'\nDress · '+e.dress:'')+'\n'+$('#map').href),
 ...(e.venue?['URL:'+$('#map').href]:[]),'END:VEVENT');
 });
 lines.push('END:VCALENDAR');
@@ -304,6 +304,7 @@ if(i===selected)return;
 selected=i;const f=functions[i];
 tabs.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
 choice($('#track h2'),f.name).classList.toggle('long',f.name.length>12);
+$('#track h2').classList.toggle('combined',f.slug==='baraat');
 choice($('.timing'),weekdays[f.day-5]+', '+f.day+' Feb · '+f.time);
 choice($('.lawn'),placeLine(f));
 const dress=choice($('.dress'),f.dress?'Dress code · '+f.dress:'');

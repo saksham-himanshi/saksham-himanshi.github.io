@@ -18,7 +18,19 @@
  #lineup[data-count="5"]{grid-template-columns:repeat(6,1fr)}
  #lineup[data-count="5"] button{grid-column:span 2}
  #lineup[data-count="5"] button:nth-child(n+4){grid-column:span 3}}</style>
-<script src="invite.js?v=event1" defer></script>
+<script src="invite.js?v=feb6-r2" defer></script>
+<style>
+#track h2.combined{font-size:min(4.75vw,7.45svh);max-width:100%;text-wrap:balance;line-height:1.02}
+#rows time{text-wrap:balance}
+@media (orientation:portrait){
+ #track h2.combined{font-size:min(8.65vw,5.05svh);max-width:18ch}
+ #track .timing{font-size:min(4.32vw,2.52svh,23px)}
+ #lineup button[aria-label^="Baraat,"]{font-size:clamp(13px,min(4vw,1.99svh),19px);letter-spacing:.025em}
+}
+@media (orientation:landscape) and (max-width:1050px){
+ #track .timing{font-size:min(2vw,3.5svh)}
+}
+</style>
 </head><body>
 <audio id="music" loop preload="none" playsinline src="/music.m4a?v=tenu-leke-24365"></audio>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -188,7 +200,7 @@
  </form>
 </template>
 <noscript><style>header,#travel{display:none!important}.simple-invite{display:grid!important}</style></noscript>
-<section class="simple-invite" style="display:none"><h1>Saksham &amp; Himanshi</h1><p>5 &amp; 6 February 2027 · Treehouse Velis, Sonipat</p><p>5 Feb · Queen’s Lawn · Treehouse Velis<br>Godh Tika · 6:30 PM</p><p>5 Feb · Queen’s Lawn · Treehouse Velis<br>Cocktail &amp; Sangeet · 8:00 PM · Shine and bling</p><p>6 Feb · Queen’s Lawn · Treehouse Velis<br>Haldi · 10:00 AM · Colourful</p><p>6 Feb · King’s Lawn · Treehouse Velis<br>Ghurchari · 7:00 PM</p><p>6 Feb · King’s Lawn · Treehouse Velis<br>Reception of Baraat · 9:30 PM</p><p>6 Feb · King’s Lawn · Treehouse Velis<br>Pheras · Taron ki chaaon mein</p><a href="https://maps.app.goo.gl/KZkSw57h75bpp4h99">Get directions</a></section>
+<section class="simple-invite" style="display:none"><h1>Saksham &amp; Himanshi</h1><p>5 &amp; 6 February 2027 · Treehouse Velis, Sonipat</p><p>5 Feb · Queen’s Lawn · Treehouse Velis<br>Godh Tika · 6:30 PM</p><p>5 Feb · Queen’s Lawn · Treehouse Velis<br>Cocktail &amp; Sangeet · 8:00 PM · Shine and bling</p><p>6 Feb · Queen’s Lawn · Treehouse Velis<br>Haldi · 10:00 AM · Colourful</p><p>6 Feb · King’s Lawn · Treehouse Velis<br>Ghurchari · 5:30 PM onwards</p><p>6 Feb · King’s Lawn · Treehouse Velis<br>Reception of Baraat · 7:00 PM onwards</p><p>6 Feb · King’s Lawn · Treehouse Velis<br>Pheras · Taron ki chaaon mein</p><a href="https://maps.app.goo.gl/KZkSw57h75bpp4h99">Get directions</a></section>
 <script>
  // If a connection drops during startup, keep the schedule and the map usable.
  document.addEventListener('DOMContentLoaded',function(){
